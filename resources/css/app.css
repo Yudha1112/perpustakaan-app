@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------------------- */
+/* 1. SETUP ALPINE.JS (Mencegah kedipan saat loading)                         */
+/* -------------------------------------------------------------------------- */
+[x-cloak] {
+    display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. BASE STYLES & TYPOGRAPHY                                                */
+/* -------------------------------------------------------------------------- */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        /* Mengaktifkan antialiasing agar font terlihat tajam dan bersih */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        /* Pastikan font default sesuai design (fallback jika config gagal) */
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    /* Kustomisasi warna seleksi teks (agar sesuai branding biru/kuning) */
+    ::selection {
+        background-color: #FACC15; /* Yellow-400 */
+        color: #1E3A8A; /* Blue-900 */
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. CUSTOM SCROLLBAR (Opsional - Agar lebih modern di Chrome/Edge)          */
+/* -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9; /* Slate-100 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Slate-300 */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* Slate-400 */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. CUSTOM ANIMATIONS (Untuk Halaman Login & Register)                      */
+/* -------------------------------------------------------------------------- */
+/* Definisi Keyframes Gerakan Blob */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+/* Kelas Utility untuk Animasi */
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+/* Delay animasi agar setiap blob bergerak tidak bersamaan */
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* Efek Glassmorphism (Opsional jika browser tidak mendukung backdrop-filter) */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
